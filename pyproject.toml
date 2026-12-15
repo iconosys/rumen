@@ -12,9 +12,9 @@ classifiers = [
 ]
 dependencies = [
     "sqlalchemy>=2.0",
-    "alembic>=1.13",
+    "alembic>=1.20.1",
     "psycopg[binary]>=3.1",
-    "numpy>=1.26",
+    "numpy>=2.4.6",
 ]
 
 [project.optional-dependencies]
@@ -26,27 +26,27 @@ feeds = [
 ]
 dev = [
     "pytest>=8.0",
-    "pytest-xdist>=3.6",
-    "ruff==0.16.8",
+    "pytest-xdist>=3.9.0",
+    "ruff==0.17.3",
 ]
 # The real semantic embedding model (all-MiniLM-L6-v2, 384-dim). Heavy (torch) —
 # kept optional so the engine + OSS on-ramp install stay light; the zero-dep
 # HashingEmbeddingProvider is the default until this is installed + configured.
 embeddings = [
-    "sentence-transformers>=3.0",
+    "sentence-transformers>=6.2.0",
 ]
 # Standards-native SKOS/RDF taxonomy authoring, validation, and database materialization
 # (D-24). Kept optional so the base engine + OSS on-ramp remain light; install with
 # `uv sync --extra taxonomy` when authoring or loading a taxonomy.
 taxonomy = [
-    "rdflib>=7.0",
+    "rdflib>=7.6.0",
     "skosify>=2.3",
 ]
 # Confident-learning quality gate for fitting the optional per-facet hierarchical
 # classifiers (T-17).  Kept opt-in so the base engine and OSS on-ramp remain light;
 # install with `uv sync --extra hmc-fit` when fitting HMC artifacts.
 hmc-fit = [
-    "cleanlab>=2.6",
+    "cleanlab>=2.9.0",
 ]
 # Local-LLM path (design D-20). Discoverability marker only — it deliberately pulls NO
 # Python deps: a local LLM (Ollama/MLX) is a *system binary* that Rumen invokes through the
